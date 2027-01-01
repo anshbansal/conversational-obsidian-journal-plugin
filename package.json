@@ -1,0 +1,24 @@
+{
+  "name": "conversational-obsidian-journal-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "build": "npm run typecheck && node scripts/build.mjs && node --test tests/package.mjs",
+    "smoke": "node tests/smoke.mjs",
+    "live": "tsx scripts/live.ts",
+    "verify": "npm test && npm run build && npm run smoke"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "esbuild": "0.25.12",
+    "fflate": "0.8.2",
+    "obsidian": "1.16.0",
+    "playwright-core": "1.66.1",
+    "prettier": "3.10.3",
+    "tsx": "4.23.18",
+    "typescript": "5.9.3"
+  }
+}

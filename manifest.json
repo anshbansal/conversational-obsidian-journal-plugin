@@ -1,0 +1,9 @@
+{
+  "id": "conversational-journal",
+  "name": "Conversational Journal",
+  "version": "0.1.0",
+  "minAppVersion": "1.8.7",
+  "description": "Write offline in a conversation, rotate private prompts and optionally ask Claude for a follow-up.",
+  "author": "Conversational Journal",
+  "isDesktopOnly": false
+}

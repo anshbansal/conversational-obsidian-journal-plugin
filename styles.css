@@ -1,0 +1,271 @@
+.cj-chat.view-content,
+.cj-chat {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: 100%;
+  min-height: 0;
+  padding: 0 0 var(--cj-inset, 0px);
+  background: var(--background-primary);
+  color: var(--text-normal);
+  font-size: var(--font-text-size, 16px);
+  container-type: inline-size;
+  --cj-width: 760px;
+}
+.cj-chat *,
+.cj-form * {
+  box-sizing: border-box;
+}
+.cj-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.cj-chat .cj-top {
+  flex-wrap: nowrap;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+.cj-chat button,
+.cj-form button,
+.cj-chat select {
+  min-height: 40px;
+}
+.cj-chat .cj-select {
+  flex: 1;
+  min-width: 0;
+  font-size: 1em;
+  font-weight: 600;
+}
+.cj-chat button.cj-icon,
+.cj-chat button.cj-link {
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+  margin: 0;
+}
+.cj-chat button.cj-icon {
+  width: 40px;
+  flex: none;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+.cj-chat button.cj-link {
+  padding: 0 5px;
+  font-size: var(--font-ui-small, 13px);
+  color: var(--text-accent);
+}
+.cj-chat button.cj-icon:hover,
+.cj-chat button.cj-link:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+.cj-chat .cj-feed {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+}
+.cj-inner,
+.cj-foot {
+  width: min(100%, var(--cj-width));
+  margin: 0 auto;
+  padding: 12px 20px;
+}
+.cj-inner {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+.cj-date {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  color: var(--text-muted);
+  font-size: 0.78em;
+  margin: 16px 0 24px;
+}
+.cj-date::after,
+.cj-date::before {
+  content: '';
+  height: 1px;
+  background: var(--background-modifier-border);
+  flex: 1;
+}
+.cj-message {
+  margin-bottom: 16px;
+  max-width: 92%;
+  padding: 4px 2px;
+  align-self: flex-start;
+  overflow-wrap: anywhere;
+}
+.cj-message.cj-user {
+  align-self: flex-end;
+  padding: 12px 16px 3px;
+  border-radius: 16px 16px 4px 16px;
+  background: var(--background-secondary);
+}
+.cj-message.cj-question,
+.cj-message.cj-assistant {
+  border-left: 3px solid var(--interactive-accent);
+  padding-left: 14px;
+}
+.cj-meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  margin-bottom: 6px;
+  font-size: 0.76em;
+  color: var(--text-muted);
+}
+.cj-meta strong {
+  color: var(--text-normal);
+}
+.cj-body {
+  white-space: pre-wrap;
+  line-height: 1.55;
+}
+.cj-quote {
+  font-size: 0.84em;
+  margin-bottom: 6px;
+  color: var(--text-muted);
+}
+.cj-chat .cj-feed {
+  container-type: size;
+}
+@container (max-height:190px) {
+  .cj-chat .cj-welcome p {
+    display: none;
+  }
+  .cj-chat .cj-welcome h2 {
+    margin: 4px 0;
+    font-size: 1em;
+  }
+}
+@container (max-height:90px) {
+  .cj-chat .cj-welcome {
+    display: none;
+  }
+}
+.cj-welcome {
+  margin: auto;
+  text-align: center;
+  color: var(--text-muted);
+  max-width: 32ch;
+  overflow-wrap: anywhere;
+}
+.cj-welcome h2 {
+  color: var(--text-normal);
+  margin: 12px 0 4px;
+}
+.cj-welcome svg {
+  color: var(--text-accent);
+  height: 32px;
+  width: 32px;
+}
+.cj-welcome p {
+  line-height: 1.55;
+}
+.cj-foot {
+  border-top: 1px solid var(--background-modifier-border);
+  flex: none;
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
+  max-height: 78%;
+  overflow-y: auto;
+}
+.cj-chat .cj-foot .cj-question {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.cj-prompt {
+  flex: 1;
+  max-height: 5.5em;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+  font-weight: 500;
+}
+.cj-chat textarea.cj-input {
+  display: block;
+  width: 100%;
+  min-height: 54px;
+  max-height: min(22vh, 180px);
+  resize: none;
+  padding: 10px;
+  font: inherit;
+  font-size: max(16px, 1em);
+  line-height: 1.4;
+  border-radius: 10px;
+  margin: 0 0 8px;
+  background: var(--background-primary);
+  color: var(--text-normal);
+}
+.cj-status {
+  flex: 1;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small, 13px);
+}
+.cj-form {
+  overflow-wrap: anywhere;
+}
+.cj-form p {
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+.cj-form .cj-field {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: 6px;
+  flex-direction: column;
+  margin: 12px 0;
+}
+.cj-form .cj-field input,
+.cj-form .cj-field textarea {
+  width: 100%;
+  min-height: 40px;
+  font: inherit;
+}
+.cj-form .cj-field textarea {
+  resize: vertical;
+  min-height: 84px;
+}
+.cj-form .cj-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+.cj-form .cj-apply {
+  width: 100%;
+  margin-top: 16px;
+}
+@container (max-width:480px) {
+  .cj-chat .cj-top {
+    gap: 2px;
+    padding: 4px;
+  }
+  .cj-chat .cj-foot,
+  .cj-chat .cj-inner {
+    padding: 8px 12px;
+  }
+  .cj-chat .cj-message {
+    max-width: 97%;
+  }
+  .cj-chat .cj-user {
+    padding: 10px 10px 2px;
+  }
+  .cj-chat button.cj-icon {
+    width: 42px;
+    min-height: 42px;
+  }
+  .cj-chat .cj-prompt {
+    max-height: 4.1em;
+  }
+}

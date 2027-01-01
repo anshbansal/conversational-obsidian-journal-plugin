@@ -1,0 +1,48 @@
+name: Publish Obsidian plugin 0.1.0
+
+on:
+  push:
+    tags: ['0.1.0']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: github.repository == 'anshbansal/conversational-obsidian-journal-plugin'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Test and verify the Windows-tested package
+        run: |
+          test "$(node -p "require('./manifest.json').version")" = "$GITHUB_REF_NAME"
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm test
+          npm run build
+          echo 'b9a2b5b4c44e967b380e70403c12b42b95ad99f019d290dd34f8ab26a96e01fd  dist/conversational-journal.zip' | sha256sum -c -
+      - name: Publish the installable folder and individual plugin files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes-file - \
+            dist/conversational-journal.zip \
+            dist/conversational-journal/main.js \
+            dist/conversational-journal/manifest.json \
+            dist/conversational-journal/styles.css <<'NOTES'
+          **Download [conversational-journal.zip](https://github.com/anshbansal/conversational-obsidian-journal-plugin/releases/download/0.1.0/conversational-journal.zip)** for Windows or Android. Extract it into `<test-vault>/.obsidian/plugins/`, then enable **Conversational Journal** in Settings → Community plugins. The ZIP includes the folder.
+
+          Write offline, keep separate journals and drafts, rotate questions, set reminders and export your own words. Optional Claude questions and follow-ups require journal consent and your own API key.
+
+          Tested in Windows Obsidian with disposable vaults. Physical Android behavior, live folder sync and Anthropic requests still need verification.
+
+          [Setup and smoke test](https://github.com/anshbansal/conversational-obsidian-journal-plugin/blob/0.1.0/README.md) · Requires Obsidian 1.8.7 or newer.
+
+          ZIP SHA-256 `b9a2b5b4c44e967b380e70403c12b42b95ad99f019d290dd34f8ab26a96e01fd`
+          NOTES
